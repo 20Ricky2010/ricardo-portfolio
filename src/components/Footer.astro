@@ -1,0 +1,16 @@
+---
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>© {year} Ricardo Rivas</div>
+    <div><a href="#top">{es.footer.mid} ↑</a></div>
+    <div style="text-align:right">
+      <span lang="es">{es.footer.right}</span>
+      <span lang="en">{en.footer.right}</span>
+    </div>
+  </div>
+</footer>

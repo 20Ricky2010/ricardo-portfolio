@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <rect width="32" height="32" fill="#07090c"/>
+  <rect x="2" y="2" width="28" height="28" fill="none" stroke="#7dd3fc" stroke-width="1"/>
+  <text x="11" y="24" font-family="'Space Grotesk', system-ui, sans-serif" font-size="18" font-weight="700" fill="#7dd3fc">R</text>
+  <text x="22" y="14" font-family="'Space Grotesk', system-ui, sans-serif" font-size="9" font-weight="700" fill="#7dd3fc">3</text>
+</svg>

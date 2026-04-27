@@ -1,0 +1,91 @@
+---
+import { Image } from 'astro:assets';
+import BrowserFrame from './BrowserFrame.astro';
+
+interface SliderImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  images: SliderImage[];
+  host?: string;
+  compact?: boolean;
+}
+
+const { images, host, compact = false } = Astro.props;
+if (!images.length) return;
+
+// Resolve public-style paths (/assets/projects/…) to imported src/assets modules
+const assetModules = import.meta.glob<{ default: ImageMetadata }>(
+  '../assets/**/*.{png,jpg,jpeg,webp,avif}'
+);
+
+async function resolveImage(publicPath: string): Promise<ImageMetadata | null> {
+  // /assets/projects/foo.png → ../assets/projects/foo.png
+  const key = publicPath.replace(/^\/assets\//, '../assets/');
+  const mod = assetModules[key];
+  if (!mod) return null;
+  return (await mod()).default;
+}
+
+const resolved = await Promise.all(images.map(img => resolveImage(img.src)));
+---
+<div class="islider" data-slider data-slider-active="0">
+  <BrowserFrame host={host} compact={compact}>
+    <div class="islider-stage">
+      {images.map((img, k) => {
+        const meta = resolved[k];
+        return meta ? (
+          <Image
+            src={meta}
+            alt={img.alt}
+            width={960}
+            height={540}
+            loading="lazy"
+            decoding="async"
+            class:list={['islider-img', k === 0 && 'on']}
+            data-slider-img
+            data-caption={img.caption || img.alt}
+          />
+        ) : (
+          <img
+            src={img.src}
+            alt={img.alt}
+            width="960"
+            height="540"
+            loading="lazy"
+            decoding="async"
+            class:list={['islider-img', k === 0 && 'on']}
+            data-slider-img
+            data-caption={img.caption || img.alt}
+          />
+        );
+      })}
+    </div>
+    {images.length > 1 && (
+      <>
+        <button class="islider-nav prev" data-slider-prev aria-label="prev">‹</button>
+        <button class="islider-nav next" data-slider-next aria-label="next">›</button>
+      </>
+    )}
+  </BrowserFrame>
+
+  {images.length > 1 && (
+    <div class="islider-meta">
+      <div class="islider-ticks">
+        {images.map((_, k) => (
+          <button
+            class:list={['tick', k === 0 && 'on']}
+            data-slider-dot={k}
+            aria-label={`image ${k + 1}`}
+          >
+            {String(k + 1).padStart(2, '0')}
+          </button>
+        ))}
+      </div>
+      <span class="islider-cap" data-slider-cap>{images[0].caption || images[0].alt}</span>
+    </div>
+  )}
+</div>

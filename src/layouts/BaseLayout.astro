@@ -1,0 +1,189 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Ricardo Rivas · Backend & Full-Stack Developer',
+  description = 'Ricardo Rivas (Rinku) · Desarrollador Backend & Full-Stack especializado en sistemas fintech. Lima, Perú.',
+  ogImage = '/assets/og-image.png',
+} = Astro.props;
+
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const ogImageURL = new URL(ogImage, Astro.site);
+---
+<html lang="es" data-theme="dark" data-lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="Ricardo Rivas" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+    <!-- Preload above-the-fold profile image -->
+    <link rel="preload" as="image" href="/assets/profile/ricardo.jpg" />
+  </head>
+  <body>
+    <slot />
+
+    <script>
+      // Theme
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        document.documentElement.setAttribute('data-theme', savedTheme);
+      }
+
+      // Lang
+      const savedLang = localStorage.getItem('lang');
+      let lang: string;
+      if (savedLang === 'es' || savedLang === 'en') {
+        lang = savedLang;
+      } else {
+        const nav = (navigator.language || 'es').slice(0, 2).toLowerCase();
+        lang = nav === 'en' ? 'en' : 'es';
+      }
+      document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.setAttribute('lang', lang);
+
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (e.isIntersecting) {
+              e.target.classList.add('in');
+              io.unobserve(e.target);
+            }
+          }
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -60px 0px' }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+      // Navbar scroll shadow
+      const nav = document.querySelector('.nav') as HTMLElement | null;
+      if (nav) {
+        window.addEventListener('scroll', () => {
+          nav.style.boxShadow = window.scrollY > 20 ? '0 1px 0 var(--line-strong)' : 'none';
+        });
+      }
+
+      // Lang toggle
+      const langBtn = document.getElementById('lang-btn');
+      if (langBtn) {
+        langBtn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-lang') || 'es';
+          const next = current === 'es' ? 'en' : 'es';
+          document.documentElement.setAttribute('data-lang', next);
+          document.documentElement.setAttribute('lang', next);
+          localStorage.setItem('lang', next);
+          // Update button active states
+          langBtn.querySelectorAll('[data-lang-code]').forEach((el) => {
+            const code = (el as HTMLElement).dataset.langCode;
+            if (code === next) el.classList.add('on');
+            else el.classList.remove('on');
+          });
+        });
+      }
+
+      // Theme toggle
+      const themeBtn = document.getElementById('theme-btn');
+      if (themeBtn) {
+        const updateThemeLabel = (theme: string) => {
+          themeBtn.textContent = theme === 'dark' ? '◐ dark' : '◑ light';
+        };
+        themeBtn.addEventListener('click', () => {
+          const current = document.documentElement.getAttribute('data-theme') || 'dark';
+          const next = current === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', next);
+          localStorage.setItem('theme', next);
+          updateThemeLabel(next);
+        });
+      }
+
+      // Image slider (delegated)
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        const btn = target.closest('[data-slider-prev],[data-slider-next],[data-slider-dot]') as HTMLElement | null;
+        if (!btn) return;
+        e.preventDefault(); e.stopPropagation();
+        const slider = btn.closest('[data-slider]') as HTMLElement | null;
+        if (!slider) return;
+        const imgs = slider.querySelectorAll('[data-slider-img]');
+        const dots = slider.querySelectorAll('[data-slider-dot]');
+        const total = imgs.length;
+        if (!total) return;
+        let current = parseInt(slider.dataset.sliderActive || '0', 10);
+        if (btn.hasAttribute('data-slider-prev')) current = ((current - 1) + total) % total;
+        else if (btn.hasAttribute('data-slider-next')) current = (current + 1) % total;
+        else if (btn.hasAttribute('data-slider-dot')) current = parseInt(btn.dataset.sliderDot || '0', 10);
+        slider.dataset.sliderActive = String(current);
+        imgs.forEach((img, i) => {
+          if (i === current) img.classList.add('on'); else img.classList.remove('on');
+        });
+        dots.forEach((dot, i) => {
+          if (i === current) dot.classList.add('on'); else dot.classList.remove('on');
+        });
+        // Update caption
+        const capEl = slider.querySelector('[data-slider-cap]') as HTMLElement | null;
+        if (capEl) {
+          const img = imgs[current] as HTMLElement;
+          capEl.textContent = img?.dataset.caption || '';
+        }
+      });
+
+      // Contact form visual-only
+      const form = document.querySelector('.form') as HTMLFormElement | null;
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const btn = form.querySelector('[data-submit-btn]') as HTMLElement | null;
+          const sentEs = btn?.dataset.sentEs || 'mensaje listo ✓';
+          const sentEn = btn?.dataset.sentEn || 'message ready ✓';
+          const arr = btn?.querySelector('.arr') as HTMLElement | null;
+          if (btn) {
+            const lang = document.documentElement.getAttribute('data-lang') || 'es';
+            btn.textContent = lang === 'es' ? sentEs : sentEn;
+            if (arr) btn.appendChild(arr);
+          }
+          setTimeout(() => {
+            if (btn) {
+              const lang = document.documentElement.getAttribute('data-lang') || 'es';
+              const sendEs = btn.dataset.sendEs || 'enviar mensaje';
+              const sendEn = btn.dataset.sendEn || 'send message';
+              btn.textContent = lang === 'es' ? sendEs : sendEn;
+              if (arr) btn.appendChild(arr);
+            }
+          }, 2600);
+        });
+      }
+    </script>
+  </body>
+</html>

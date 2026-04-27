@@ -1,0 +1,41 @@
+---
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+
+const links = [
+  ['#about',      es.nav.about,      en.nav.about,      '01'],
+  ['#skills',     es.nav.skills,     en.nav.skills,     '02'],
+  ['#experience', es.nav.experience, en.nav.experience, '03'],
+  ['#projects',   es.nav.projects,   en.nav.projects,   '04'],
+  ['#lab',        es.nav.lab,        en.nav.lab,        '05'],
+  ['#contact',    es.nav.contact,    en.nav.contact,    '06'],
+] as const;
+---
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#top" class="nav-logo">
+      <span class="mark">R<span class="mark-exp">3</span></span>
+      <span>ricardorivas<span class="dot">.</span>dev</span>
+    </a>
+
+    <div class="nav-links">
+      {links.map(([href, labelEs, labelEn, idx]) => (
+        <a href={href}>
+          <span class="idx">{idx}</span>
+          <span lang="es">{labelEs}</span>
+          <span lang="en">{labelEn}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="nav-tools">
+      <button id="lang-btn" class="nav-btn" aria-label="language">
+        <span class="on" data-lang-code="es">ES</span>
+        <span class="sep">/</span>
+        <span data-lang-code="en">EN</span>
+      </button>
+      <button id="theme-btn" class="nav-btn" aria-label="theme">◐ dark</button>
+    </div>
+  </div>
+</nav>

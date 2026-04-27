@@ -1,0 +1,76 @@
+---
+import ImageSlider from './ImageSlider.astro';
+
+interface LogEntry {
+  ts: string;
+  lvl: string;
+  tag: string;
+  msg: string;
+}
+
+interface ServiceImage {
+  src: string;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  meta: string;
+  name: string;
+  host?: string;
+  status: string;
+  status_label: string;
+  desc_es: string;
+  desc_en: string;
+  log: [string, string, string, string][];
+  stack: string[];
+  images?: ServiceImage[];
+}
+
+const { meta, name, host, status, status_label, desc_es, desc_en, log, stack, images = [] } = Astro.props;
+const hasImgs = images.length > 0;
+const articleClass = 'service reveal' + (hasImgs ? ' has-img' : '');
+const statusClass = 'service-status ' + status;
+
+function lvlClass(lvl: string) {
+  return lvl === 'ok' ? 'lvl-ok' : lvl === 'w' ? 'lvl-w' : 'lvl-i';
+}
+function lvlLabel(lvl: string) {
+  return lvl === 'ok' ? 'OK  ' : lvl === 'w' ? 'WARN' : 'INFO';
+}
+---
+<article class={articleClass}>
+  <div class="service-head">
+    <div>
+      <div class="service-meta">{meta}</div>
+      <h4 class="service-name">{name}</h4>
+    </div>
+    <div class={statusClass}>{status_label}</div>
+  </div>
+
+  {hasImgs && (
+    <div class="service-media">
+      <ImageSlider images={images} host={host || name} compact />
+    </div>
+  )}
+
+  <p class="service-desc" lang="es" set:html={desc_es} />
+  <p class="service-desc" lang="en" set:html={desc_en} />
+
+  <div class="service-log">
+    {log.map(([ts, lvl, tag, msg]) => (
+      <div>
+        <span class="ts">[{ts}]</span>{' '}
+        <span class={lvlClass(lvl)}>{lvlLabel(lvl)}</span>{' '}
+        <span style="color:var(--fg-3)">{tag}</span>{' '}
+        <span class="m">{msg}</span>
+      </div>
+    ))}
+  </div>
+
+  <div class="service-stack">
+    {stack.map((pill) => (
+      <span class="pill">{pill}</span>
+    ))}
+  </div>
+</article>

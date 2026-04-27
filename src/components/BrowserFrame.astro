@@ -1,0 +1,20 @@
+---
+interface Props {
+  host?: string;
+  compact?: boolean;
+}
+const { host = '', compact = false } = Astro.props;
+---
+<div class:list={['bframe', compact && 'bframe-compact']}>
+  <div class="bframe-chrome">
+    <div class="bframe-dots"><span></span><span></span><span></span></div>
+    <div class="bframe-url">
+      <span class="bframe-lock">⌁</span>
+      <span class="bframe-host">{host}</span>
+    </div>
+    <div class="bframe-tools">↻ ⋯</div>
+  </div>
+  <div class="bframe-body">
+    <slot />
+  </div>
+</div>

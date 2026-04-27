@@ -1,0 +1,88 @@
+---
+import i18n from '../data/i18n';
+import ServiceCard from './ServiceCard.astro';
+const es = i18n.es;
+const en = i18n.en;
+---
+<section class="lab" id="lab">
+  <div class="container">
+    <div class="sec-label reveal">
+      <span class="num">05</span> //
+      <span lang="es">{es.lab.label}</span>
+      <span lang="en">{en.lab.label}</span>
+    </div>
+
+    <h2 class="sec-title reveal" lang="es" set:html={es.lab.title_html} />
+    <h2 class="sec-title reveal" lang="en" set:html={en.lab.title_html} />
+
+    <p class="sec-sub reveal delay-1" lang="es">{es.lab.sub}</p>
+    <p class="sec-sub reveal delay-1" lang="en">{en.lab.sub}</p>
+
+    <div class="lab-header">
+      <div class="reveal delay-2" style="flex:1;min-width:0">
+        <div class="lab-diagram-container">
+          <svg viewBox="0 0 500 420" fill="none" xmlns="http://www.w3.org/2000/svg" class="lab-svg">
+            <text x="10" y="20" class="lbl" font-family="monospace" font-size="12">// {es.lab.diagram_title} · {es.lab.diagram_uptime}</text>
+
+            <rect x="120" y="50" width="160" height="60" rx="2" stroke="currentColor" class="line-color"/>
+            <text x="200" y="80" text-anchor="middle" class="hl" font-family="monospace" font-size="14" font-weight="bold">ricardorivas</text>
+            <text x="200" y="98" text-anchor="middle" class="hl" font-family="monospace" font-size="14" font-weight="bold">.dev</text>
+
+            <path d="M 280 80 L 340 80" stroke="currentColor" class="lbl-color" stroke-dasharray="4 2"/>
+            <text x="350" y="84" class="lbl" font-family="monospace" font-size="11">◀── https ── 🌐 internet</text>
+            <text x="350" y="65" class="lbl" font-family="monospace" font-size="11">cloudflare tunnel</text>
+
+            <path d="M 200 110 L 200 140" stroke="currentColor" class="line-color"/>
+            <path d="M 195 135 L 200 140 L 205 135" stroke="currentColor" class="line-color"/>
+            <text x="215" y="130" class="fg" font-family="monospace" font-size="11">n8n.* openclaw.*</text>
+
+            <rect x="100" y="145" width="200" height="60" rx="2" stroke="currentColor" class="line-color"/>
+            <text x="200" y="175" text-anchor="middle" class="hl" font-family="monospace" font-size="14" font-weight="bold">rinku-server</text>
+            <text x="200" y="192" text-anchor="middle" class="fg" font-family="monospace" font-size="12">private LAN</text>
+
+            <text x="310" y="170" class="lbl" font-family="monospace" font-size="11">ubuntu 24.04 LTS</text>
+            <text x="310" y="185" class="lbl" font-family="monospace" font-size="11">tailscale mesh VPN</text>
+
+            <path d="M 130 205 L 130 240 M 200 205 L 200 240 M 270 205 L 270 240" stroke="currentColor" class="line-color"/>
+            <path d="M 125 235 L 130 240 L 135 235 M 195 235 L 200 240 L 205 235 M 265 235 L 270 240 L 275 235" stroke="currentColor" class="line-color"/>
+
+            <text x="130" y="265" text-anchor="middle" class="fg" font-family="monospace" font-size="12">[n8n]</text>
+            <text x="200" y="265" text-anchor="middle" class="fg" font-family="monospace" font-size="12">[openclaw]</text>
+            <text x="270" y="265" text-anchor="middle" class="fg" font-family="monospace" font-size="12">[docker]</text>
+            <text x="310" y="265" class="lbl" font-family="monospace" font-size="11">services</text>
+
+            <text x="130" y="310" text-anchor="middle" class="fg" font-family="monospace" font-size="12">@bcp</text>
+            <text x="200" y="310" text-anchor="middle" class="fg" font-family="monospace" font-size="12">@yape</text>
+            <text x="270" y="310" text-anchor="middle" class="fg" font-family="monospace" font-size="12">@telegram</text>
+            <text x="330" y="310" class="lbl" font-family="monospace" font-size="11">inputs</text>
+
+            <path d="M 130 325 L 130 350 L 270 350 L 270 325 M 200 350 L 200 375" stroke="currentColor" class="line-color"/>
+            <path d="M 195 370 L 200 375 L 205 370" stroke="currentColor" class="line-color"/>
+
+            <text x="200" y="405" text-anchor="middle" class="hl" font-family="monospace" font-size="14" font-weight="bold">google sheets</text>
+            <path d="M 260 400 L 285 400" stroke="currentColor" class="lbl-color"/>
+            <path d="M 265 396 L 260 400 L 265 404" stroke="currentColor" class="lbl-color"/>
+            <text x="295" y="405" class="lbl" font-family="monospace" font-size="11">finanzas_rinku_v4</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="lab-grid">
+      {es.lab.services.map((s, i) => (
+        <ServiceCard
+          meta={s.meta}
+          name={s.name}
+          host={s.host}
+          status={s.status}
+          status_label={s.status_label}
+          desc_es={s.desc_html}
+          desc_en={en.lab.services[i].desc_html}
+          log={s.log}
+          stack={s.stack}
+          images={s.images as any}
+        />
+      ))}
+    </div>
+  </div>
+</section>

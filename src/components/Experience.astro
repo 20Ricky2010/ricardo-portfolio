@@ -1,0 +1,53 @@
+---
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+---
+<section id="experience">
+  <div class="container">
+    <div class="sec-label reveal">
+      <span class="num">03</span> //
+      <span lang="es">{es.xp.label}</span>
+      <span lang="en">{en.xp.label}</span>
+    </div>
+
+    <h2 class="sec-title reveal" lang="es">{es.xp.title}</h2>
+    <h2 class="sec-title reveal" lang="en">{en.xp.title}</h2>
+    <div class="sec-sub"></div>
+
+    <div class="xp-grid reveal delay-1" style="margin-top:32px">
+      <div class="xp-date">
+        {es.xp.date_from}<br />—<br />
+        <span class="cur" lang="es">{es.xp.current}</span>
+        <span class="cur" lang="en">{en.xp.current}</span>
+      </div>
+      <div class="xp-card">
+        <h3 class="xp-role">
+          <span lang="es">{es.xp.role}</span>
+          <span lang="en">{en.xp.role}</span>
+        </h3>
+        <div class="xp-company">
+          <b>{es.xp.company}</b>
+          <span class="dot">·</span>
+          <span lang="es">{es.xp.sector}</span>
+          <span lang="en">{en.xp.sector}</span>
+        </div>
+        <p class="xp-desc" lang="es">{es.xp.desc}</p>
+        <p class="xp-desc" lang="en">{en.xp.desc}</p>
+        <ul class="xp-highlights">
+          {es.xp.highlights.map((h, i) => (
+            <>
+              <li lang="es" set:html={h} />
+              <li lang="en" set:html={en.xp.highlights[i]} />
+            </>
+          ))}
+        </ul>
+        <div class="xp-stack">
+          {es.xp.stack.map((s) => (
+            <span class="pill">{s}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

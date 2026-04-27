@@ -1,0 +1,107 @@
+---
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+---
+<section id="contact">
+  <div class="container">
+    <div class="sec-label reveal">
+      <span class="num">07</span> //
+      <span lang="es">{es.contact.label}</span>
+      <span lang="en">{en.contact.label}</span>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-intro">
+        <h3 class="reveal" lang="es" set:html={es.contact.h_html} />
+        <h3 class="reveal" lang="en" set:html={en.contact.h_html} />
+        <p class="reveal delay-1" lang="es">{es.contact.p}</p>
+        <p class="reveal delay-1" lang="en">{en.contact.p}</p>
+
+        <div class="contact-links reveal delay-2">
+          {es.contact.links.map((l) => (
+            <a class="clink" href={l.href} target="_blank" rel="noopener">
+              <span class="ico">{l.ico}</span>
+              <span class="val">{l.val}</span>
+              <span class="arr">↗</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="form-wip-wrap reveal delay-2">
+      <form class="form" inert>
+        <div class="field">
+          <label>
+            <span lang="es">{es.contact.form.name}</span>
+            <span lang="en">{en.contact.form.name}</span>
+            {' '}<span class="req">*</span>
+          </label>
+          <input type="text" required
+            placeholder={es.contact.form.placeholder_name}
+            data-placeholder-en={en.contact.form.placeholder_name}
+            data-placeholder-es={es.contact.form.placeholder_name}
+          />
+        </div>
+        <div class="field">
+          <label>
+            <span lang="es">{es.contact.form.email}</span>
+            <span lang="en">{en.contact.form.email}</span>
+            {' '}<span class="req">*</span>
+          </label>
+          <input type="email" required
+            placeholder={es.contact.form.placeholder_email}
+            data-placeholder-en={en.contact.form.placeholder_email}
+            data-placeholder-es={es.contact.form.placeholder_email}
+          />
+        </div>
+        <div class="field">
+          <label>
+            <span lang="es">{es.contact.form.subject}</span>
+            <span lang="en">{en.contact.form.subject}</span>
+          </label>
+          <input type="text"
+            placeholder={es.contact.form.placeholder_subject}
+            data-placeholder-en={en.contact.form.placeholder_subject}
+            data-placeholder-es={es.contact.form.placeholder_subject}
+          />
+        </div>
+        <div class="field">
+          <label>
+            <span lang="es">{es.contact.form.msg}</span>
+            <span lang="en">{en.contact.form.msg}</span>
+            {' '}<span class="req">*</span>
+          </label>
+          <textarea required
+            placeholder={es.contact.form.placeholder_msg}
+            data-placeholder-en={en.contact.form.placeholder_msg}
+            data-placeholder-es={es.contact.form.placeholder_msg}></textarea>
+        </div>
+        <div class="form-foot">
+          <span class="form-hint">
+            <span lang="es">{es.contact.form.hint}</span>
+            <span lang="en">{en.contact.form.hint}</span>
+          </span>
+          <button type="submit" class="btn btn-primary" data-submit-btn
+            data-send-es={es.contact.form.send}
+            data-send-en={en.contact.form.send}
+            data-sent-es={es.contact.form.sent}
+            data-sent-en={en.contact.form.sent}>
+            <span lang="es">{es.contact.form.send}</span>
+            <span lang="en">{en.contact.form.send}</span>
+            {' '}<span class="arr">→</span>
+          </button>
+        </div>
+      </form>
+      <div class="form-wip-overlay" aria-hidden="true">
+        <span class="form-wip-badge">
+          <span lang="es">// en desarrollo</span>
+          <span lang="en">// in development</span>
+        </span>
+        <p lang="es">El formulario estará disponible próximamente.</p>
+        <p lang="en">The contact form will be available soon.</p>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>

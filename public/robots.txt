@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ricardorivas.dev/sitemap-index.xml

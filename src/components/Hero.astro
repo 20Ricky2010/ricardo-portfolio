@@ -1,0 +1,81 @@
+---
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+---
+<section class="hero" id="top">
+  <div class="container">
+    <div class="hero-meta reveal">
+      <span lang="es">● <b>{es.hero.meta_loc}</b></span>
+      <span lang="en">● <b>{en.hero.meta_loc}</b></span>
+      <span id="hero-clock"><b>00:00:00</b> LOCAL</span>
+      <span lang="es">{es.hero.meta_role}</span>
+      <span lang="en">{en.hero.meta_role}</span>
+      <span>RICARDO RIVAS · <b>{es.hero.meta_year}</b></span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1 class="hero-title reveal">
+          <span class="line">{es.hero.title1}</span>
+          <span class="line"><span class="it">{es.hero.title2}</span></span>
+          <span class="line">{es.hero.title3}</span>
+        </h1>
+
+        <div class="hero-tagline reveal delay-1">
+          {es.hero.tagline.map((s) => (
+            <span class="tag">{s}</span>
+          ))}
+        </div>
+
+        <p class="hero-desc reveal delay-2" lang="es" set:html={es.hero.desc_html} />
+        <p class="hero-desc reveal delay-2" lang="en" set:html={en.hero.desc_html} />
+
+        <div class="hero-ctas reveal delay-3">
+          <a href="#projects" class="btn btn-primary">
+            <span lang="es">{es.hero.cta1}</span>
+            <span lang="en">{en.hero.cta1}</span>
+            {' '}<span class="arr">→</span>
+          </a>
+          <a href="#contact" class="btn">
+            <span lang="es">{es.hero.cta2}</span>
+            <span lang="en">{en.hero.cta2}</span>
+          </a>
+          <a href="/assets/curriculum/cv-ricardo-rivas-es.pdf" download lang="es" class="btn">
+            ↓ {es.hero.cta3}
+          </a>
+          <a href="/assets/curriculum/cv-ricardo-rivas-en.pdf" download lang="en" class="btn">
+            ↓ {en.hero.cta3}
+          </a>
+        </div>
+      </div>
+
+      <aside class="hero-side reveal delay-3">
+        <h4>
+          <span>
+            // <span lang="es">{es.hero.side_title}</span><span lang="en">{en.hero.side_title}</span>
+          </span>
+          <span class="live">{es.hero.side_live}</span>
+        </h4>
+        {es.hero.rows.map(([k, v], i) => (
+          <div class="status-row">
+            <span lang="es">{es.hero.rows[i][0]}</span>
+            <span lang="en">{en.hero.rows[i][0]}</span>
+            <b>{v}</b>
+          </div>
+        ))}
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+  const clockEl = document.getElementById('hero-clock');
+  if (clockEl) {
+    const tick = () => {
+      clockEl.innerHTML = `<b>${new Date().toLocaleTimeString('en-GB', { timeZone: 'America/Lima' })}</b> LOCAL`;
+    };
+    tick();
+    setInterval(tick, 1000);
+  }
+</script>

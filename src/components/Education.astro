@@ -1,0 +1,62 @@
+---
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+---
+<section id="education">
+  <div class="container">
+    <div class="sec-label reveal">
+      <span class="num">06</span> //
+      <span lang="es">{es.edu.label}</span>
+      <span lang="en">{en.edu.label}</span>
+    </div>
+
+    <h2 class="sec-title reveal" lang="es">{es.edu.title}</h2>
+    <h2 class="sec-title reveal" lang="en">{en.edu.title}</h2>
+
+    <p class="sec-sub reveal delay-1" lang="es">{es.edu.sub}</p>
+    <p class="sec-sub reveal delay-1" lang="en">{en.edu.sub}</p>
+
+    <div class="edu-grid">
+      <div class="edu-card reveal delay-2">
+        <div class="edu-head">
+          <span lang="es">{es.edu.card_head}</span>
+          <span lang="en">{en.edu.card_head}</span>
+          <span lang="es">{es.edu.card_years}</span>
+          <span lang="en">{en.edu.card_years}</span>
+        </div>
+        <h3 class="edu-title" lang="es">{es.edu.uni_title}</h3>
+        <h3 class="edu-title" lang="en">{en.edu.uni_title}</h3>
+        <p class="edu-sub" lang="es">{es.edu.uni_sub}</p>
+        <p class="edu-sub" lang="en">{en.edu.uni_sub}</p>
+        <span class="edu-badge" lang="es">★ {es.edu.uni_badge}</span>
+        <span class="edu-badge" lang="en">★ {en.edu.uni_badge}</span>
+        <p class="edu-desc" lang="es">{es.edu.uni_desc}</p>
+        <p class="edu-desc" lang="en">{en.edu.uni_desc}</p>
+      </div>
+
+      <div>
+        <div class="edu-head reveal delay-2" style="margin-bottom:16px">
+          <span lang="es">{es.edu.cert_head}</span>
+          <span lang="en">{en.edu.cert_head}</span>
+          <span>{es.edu.certs.length} ITEMS</span>
+        </div>
+        <div class="cert-list">
+          {es.edu.certs.map((c, i) => (
+            <div class="cert reveal delay-3">
+              <div class="cert-ico">{c.ico}</div>
+              <div>
+                <div class="cert-name">{c.name}</div>
+                <div class="cert-issuer">
+                  <span lang="es">{es.edu.certs[i].issuer}</span>
+                  <span lang="en">{en.edu.certs[i].issuer}</span>
+                </div>
+              </div>
+              <div class="cert-year">{c.year}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

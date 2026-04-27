@@ -1,0 +1,121 @@
+---
+import i18n from '../data/i18n';
+import ImageSlider from './ImageSlider.astro';
+const es = i18n.es;
+const en = i18n.en;
+
+type DemoStatus = 'live' | 'soon' | 'repo' | 'private';
+---
+<section id="projects">
+  <div class="container">
+    <div class="sec-label reveal">
+      <span class="num">04</span> //
+      <span lang="es">{es.projects.label}</span>
+      <span lang="en">{en.projects.label}</span>
+    </div>
+
+    <h2 class="sec-title reveal" lang="es" set:html={es.projects.title_html} />
+    <h2 class="sec-title reveal" lang="en" set:html={en.projects.title_html} />
+
+    <p class="sec-sub reveal delay-1" lang="es">{es.projects.sub}</p>
+    <p class="sec-sub reveal delay-1" lang="en">{en.projects.sub}</p>
+
+    <div class="bento">
+      {es.projects.items.map((p, i) => {
+        const pen = en.projects.items[i];
+        const hasImgs = p.images && p.images.length > 0;
+        const isHero = p.size === 'hero-proj';
+        const demo = p.demo;
+        const demoEn = pen.demo;
+        const delayClass = `delay-${(i % 4) + 1}`;
+        const isLive = demo?.status === 'live' && demo?.url;
+        const linkHref = p.link.includes('.') ? `https://${p.link.replace(/^https?:\/\//, '')}` : null;
+        return (
+          <article class:list={['proj', p.size, 'reveal', delayClass, hasImgs && 'has-img']}>
+            {!hasImgs && isHero && <div class="proj-viz" />}
+
+            {hasImgs && (
+              <div class="proj-media">
+                <ImageSlider images={p.images as any} host={demo?.host || ''} compact={!isHero} />
+              </div>
+            )}
+
+            <div class="proj-content">
+              <div class="proj-head">
+                <span class="proj-num">{p.num}</span>
+                <div style="display:flex; align-items:center; gap:10px">
+                  {p.badge && (
+                    <>
+                      <span class="proj-badge" lang="es" style="position:static">{p.badge === 'TESIS' ? 'TESIS' : p.badge}</span>
+                      <span class="proj-badge" lang="en" style="position:static">{p.badge === 'TESIS' ? 'THESIS' : p.badge}</span>
+                    </>
+                  )}
+                  <span class="proj-year">{p.year}</span>
+                </div>
+              </div>
+              <h3 class="proj-title" lang="es" set:html={p.title_html} />
+              <h3 class="proj-title" lang="en" set:html={pen.title_html} />
+              <p class="proj-desc" lang="es" set:html={p.desc_html} />
+              <p class="proj-desc" lang="en" set:html={pen.desc_html} />
+
+              {demo && (
+                <div class:list={['demo-btn', demo.status as DemoStatus]}>
+                  {isLive ? (
+                    <a href={demo.url!} target="_blank" rel="noopener"
+                       class:list={['demo-btn', 'live']}
+                       style="text-decoration:none">
+                      <span class="demo-dot"></span>
+                      <span class="demo-label">
+                        <span lang="es">{es.demo.live}</span>
+                        <span lang="en">{en.demo.live}</span>
+                      </span>
+                      <span class="demo-host">{demo.host}</span>
+                      <span class="arr">↗</span>
+                    </a>
+                  ) : (
+                    <>
+                      <span class="demo-dot"></span>
+                      <span class="demo-label">
+                        {demo.status === 'soon' && (
+                          <><span lang="es">{es.demo.soon}</span><span lang="en">{en.demo.soon}</span></>
+                        )}
+                        {demo.status === 'repo' && (
+                          <><span lang="es">{es.demo.repo}</span><span lang="en">{en.demo.repo}</span></>
+                        )}
+                        {demo.status === 'private' && (
+                          <><span lang="es">{es.demo.private}</span><span lang="en">{en.demo.private}</span></>
+                        )}
+                      </span>
+                      {demo.host && <span class="demo-host">{demo.host}</span>}
+                      {demo.note && (
+                        <>
+                          <span class="demo-note" lang="es">{p.demo?.note}</span>
+                          <span class="demo-note" lang="en">{pen.demo?.note}</span>
+                        </>
+                      )}
+                    </>
+                  )}
+                </div>
+              )}
+
+              <div class="proj-foot">
+                <div class="proj-stack">
+                  {p.stack.map((s) => (
+                    <span class="pill">{s}</span>
+                  ))}
+                </div>
+                {linkHref ? (
+                  <a href={linkHref} target="_blank" rel="noopener" class="proj-link">
+                    {p.link} <span class="arr">↗</span>
+                  </a>
+                ) : (
+                  <span class="proj-link" style="opacity:0.4">{p.link}</span>
+                )}
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

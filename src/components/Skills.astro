@@ -1,0 +1,51 @@
+---
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+---
+<section id="skills">
+  <div class="container">
+    <div class="sec-label reveal">
+      <span class="num">02</span> //
+      <span lang="es">{es.skills.label}</span>
+      <span lang="en">{en.skills.label}</span>
+    </div>
+
+    <h2 class="sec-title reveal" lang="es" set:html={es.skills.title_html} />
+    <h2 class="sec-title reveal" lang="en" set:html={en.skills.title_html} />
+
+    <p class="sec-sub reveal delay-1" lang="es">{es.skills.sub}</p>
+    <p class="sec-sub reveal delay-1" lang="en">{en.skills.sub}</p>
+
+    <div class="term reveal delay-2">
+      <div class="term-chrome">
+        <div class="dots"><span></span><span></span><span></span></div>
+        <div class="path">{es.skills.host} : {es.skills.path}</div>
+        <div class="meta">zsh · 80×24</div>
+      </div>
+      <div class="term-body">
+        {es.skills.blocks.map((b, i) => (
+          <>
+            <div class="term-line cmd">
+              <span class="prompt">$</span>
+              <span>
+                <span class="cmd-txt">stack --{b.cmd}</span>
+                {' '}
+                <span class="cmd-flag">{b.flag}</span>
+              </span>
+            </div>
+            <div class="term-out">
+              {b.items.map(([label, level]) => (
+                <span class:list={['term-tag', level === 'prime' && 'prime']}>{label}</span>
+              ))}
+            </div>
+          </>
+        ))}
+        <div class="term-line cmd">
+          <span class="prompt">$</span>
+          <span><span class="cmd-txt">_</span><span class="caret"></span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

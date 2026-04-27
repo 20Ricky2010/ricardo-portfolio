@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import profilePhoto from '../assets/profile/ricardo.jpg';
+import i18n from '../data/i18n';
+const es = i18n.es;
+const en = i18n.en;
+---
+<section id="about">
+  <div class="container">
+    <div class="sec-label reveal">
+      <span class="num">01</span> //
+      <span lang="es">{es.about.label}</span>
+      <span lang="en">{en.about.label}</span>
+    </div>
+    <div class="about-grid">
+      <div class="photo-frame reveal">
+        <Image
+          src={profilePhoto}
+          alt="Ricardo Rivas"
+          width={480}
+          height={600}
+          loading="lazy"
+          fetchpriority="high"
+          class="ph-photo"
+        />
+        <span class="ph-tag">{es.about.photo_tag}</span>
+        <div class="ph-ticks">
+          {Array.from({ length: 10 }).map((_, i) => <span />)}
+        </div>
+      </div>
+
+      <div class="about-body">
+        <h2 class="sec-title reveal" lang="es" set:html={es.about.title_html} />
+        <h2 class="sec-title reveal" lang="en" set:html={en.about.title_html} />
+
+        <p class="sec-sub reveal delay-1" lang="es" style="margin-bottom:28px">{es.about.sub}</p>
+        <p class="sec-sub reveal delay-1" lang="en" style="margin-bottom:28px">{en.about.sub}</p>
+
+        <p class="reveal delay-2" lang="es" set:html={es.about.p1_html} />
+        <p class="reveal delay-2" lang="en" set:html={en.about.p1_html} />
+
+        <p class="reveal delay-3" lang="es" set:html={es.about.p2_html} />
+        <p class="reveal delay-3" lang="en" set:html={en.about.p2_html} />
+
+        <div class="about-facts reveal delay-4">
+          {es.about.facts.map((f, i) => (
+            <div>
+              <div class="k">
+                <span lang="es">{f.k}</span>
+                <span lang="en">{en.about.facts[i].k}</span>
+              </div>
+              <div class="v">{f.v}</div>
+              <div class="vs">
+                <span lang="es">{f.vs}</span>
+                <span lang="en">{en.about.facts[i].vs}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .ph-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+</style>
